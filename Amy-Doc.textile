@@ -1,0 +1,85 @@
+1. Purpose of This Document
+This document outlines the evaluation strategy being applied to the Digital Board Advisor (DBA) agents using Microsoft Foundry's built-in evaluation framework. It explains what evaluation support Microsoft provides, how we are applying it specifically to DBA, and what outcomes we are measuring.
+
+2. What is Agent Evaluation?
+AI agent evaluation is the structured process of testing whether an AI agent is performing correctly, safely, and reliably before and after deployment. For the DBA project — where board members rely on the agent to provide accurate answers from board packs and authorised public sources — evaluation is critical to ensuring:
+
+Answers are accurate and sourced from authorised documents
+The agent does not fabricate or hallucinate information
+Responses are relevant, coherent, and appropriate for board-level consumption
+The agent correctly identifies when information is not available
+
+3. Microsoft Foundry: Built-In Evaluation Support
+Microsoft Foundry provides a comprehensive, no-code evaluation framework built directly into the platform. This includes two categories of built-in evaluators:
+
+*3.1 Agent (Process) Evaluators*
+These evaluate how the agent works — the steps it takes to arrive at an answer:
+
+Evaluator
+What It Measures
+
+Tool Selection
+Did the agent pick the right tool or data source for the question?
+
+Tool Call Accuracy
+Did the agent call the tool correctly with the right inputs?
+
+Tool Output Utilisation
+Did the agent use the tool's output in forming its answer?
+
+Tool Call Success
+Did the tool execute without errors?
+
+Tool Input Accuracy
+Were the inputs passed to the tool correct?
+
+Intent Resolution
+Did the agent correctly understand what the user was asking?
+
+Task Completion
+Did the agent fully complete the task?
+
+Task Adherence
+Did the agent follow its assigned instructions throughout?
+
+*3.2 Quality (System) Evaluators*
+These evaluate the quality of the final answer produced by the agent:
+
+Evaluator
+What It Measures
+
+Groundedness
+Is the answer based on actual retrieved sources, or fabricated?
+
+Relevance
+Does the answer address what was actually asked?
+
+Coherence
+Is the answer logically structured and consistent?
+
+Fluency
+Is the language clear and professional?
+
+F1 Score
+Mathematical word-overlap between answer and expected answer
+
+4. How We Are Applying Evaluation to DBA
+4.1 Information Sources Being Evaluated
+The DBA agents draw information from two source categories:
+
+30+ authorised public websites — including regulators (FCA, PRA, Basel Committee, ECB, IMF), market data providers (Bloomberg, Reuters, S&P Global), and research bodies (McKinsey, Gartner, WEF)
+800+ private board pack documents — across 20+ folders covering financial, governance, risk, and strategic content (integration in progress)
+
+4.2 Evaluation Dataset
+In the absence of user-provided test questions (no UAT available), we are constructing a bespoke evaluation dataset by:
+
+Extracting key facts from each authorised source and reverse-engineering the questions a board member would ask
+Generating question-answer pairs for each of the 30+ websites and internal documents, organised by theme
+Including adversarial and edge case questions to test agent behaviour when information is not available
+
+Dataset format: JSON Lines (JSONL) — the native format accepted by Microsoft Foundry — with fields for query, ground_truth answer, context (source text), and agent response. The dataset is split into two separate files for independent management and upload:
+
+
+
+
+
