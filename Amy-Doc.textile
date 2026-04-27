@@ -79,6 +79,42 @@ Including adversarial and edge case questions to test agent behaviour when infor
 
 Dataset format: JSON Lines (JSONL) — the native format accepted by Microsoft Foundry — with fields for query, ground_truth answer, context (source text), and agent response. The dataset is split into two separate files for independent management and upload:
 
+4.2.1 Dataset 1 — External Public Websites
+This dataset covers all 30+ authorised public websites, organised by theme. Each website contributes 10-15 question-answer pairs including factual, conceptual, comparison and adversarial questions.
+
+Theme
+Sources
+Target Q&A Pairs
+Global Financial Regulators
+IMF, World Bank, BIS, ECB, Basel Committee, PRA, UK FCA
+70-80
+Market & Financial Data
+Bloomberg, Reuters, S&P Global, FTSE Russell, MSCI, Statista, UK Finance
+60-70
+Trade & Economic Policy
+OECD, WTO, UK Government Trade, OECD FDI Stats, World Economic Forum
+50-60
+ESG & Sustainability
+UN SDG, CDP, GSMA Mobile Economy, ISO Standards
+40-50
+AI & Technology Governance
+OECD AI Principles, EU AI Act, ENISA, Microsoft, AWS, ICO
+50-60
+Cybersecurity & Data
+FS-ISAC, GDPR, ICO
+30-40
+Research & Advisory
+McKinsey, Gartner, IDC, Accenture Insights, WEF Risk Report
+50-60
+Total — External Dataset
+
+
+350-420
+
+
+Status: FCA (13 Q&A pairs) and PRA (14 Q&A pairs) complete. Remaining 28 sources in progress.
+
+
 
 
 
