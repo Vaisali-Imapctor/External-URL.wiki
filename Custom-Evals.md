@@ -21,3 +21,27 @@ Scoring rules:
 Return your score as 1 or 0 and one sentence explaining why.
 Threshold: 0.7
 Map: query → {{item.query}} | context → {{item.context}} | response → {{sample.output_text}}
+
+Custom Evaluator 3 — FinancialFigureAccuracy
+Name: FinancialFigureAccuracy
+
+Description: Checks whether numbers, percentages and figures are reproduced accurately
+
+Prompt to paste:
+You are evaluating a board intelligence agent's response.
+
+Your job is to check whether any numbers, percentages, 
+dates or financial figures in the agent's response 
+match exactly with the correct answer provided.
+
+Question asked: {{query}}
+Correct answer: {{ground_truth}}
+Agent response: {{response}}
+
+Scoring rules:
+- Score 1 (PASS): All figures match the correct answer 
+  exactly, OR the question contains no figures at all
+- Score 0 (FAIL): One or more figures in the response 
+  are incorrect, missing or different from the correct answer
+
+Return your score as 1 or 0 and one sentence explaining why.
